@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebun Binatang Surabaya — Taman Konservasi, Edukasi & Rekreasi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter (Sesuai UI Guide) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        kbsPrimary: '#1B4332',
+                        kbsSecondary: '#2D6A4F',
+                        kbsAccent: '#E85D04',
+                        kbsAccentHover: '#D05303',
+                        kbsSurface: '#F8F7F4',
+                        kbsInk: '#1F2937',
+                        kbsSlate: '#4B5563',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- File CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-kbsInk font-sans antialiased">
+
+    <!-- 1. SINGLE UNIFIED STICKY NAVBAR DENGAN ACTIVE STATE -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-kbsPrimary text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm">
+                        KBS
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-kbsPrimary text-base sm:text-lg block leading-tight">Kebun Binatang Surabaya</span>
+                        <span class="text-[11px] text-kbsSlate font-medium tracking-wide hidden sm:block">Konservasi • Edukasi • Rekreasi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktopNav" class="hidden md:flex items-center gap-7 text-sm">
+                    <a href="#beranda" data-target="beranda" class="nav-link py-2 border-b-2 border-kbsPrimary text-kbsPrimary font-semibold transition">
+                        Beranda
+                    </a>
+                    <a href="#satwa" data-target="satwa" class="nav-link py-2 border-b-2 border-transparent text-kbsSlate font-medium hover:text-kbsPrimary transition">
+                        Koleksi Satwa
+                    </a>
+                    <a href="#tiket" data-target="tiket" class="nav-link py-2 border-b-2 border-transparent text-kbsSlate font-medium hover:text-kbsPrimary transition">
+                        Tiket & Jam Buka
+                    </a>
+                    <a href="#fasilitas" data-target="fasilitas" class="nav-link py-2 border-b-2 border-transparent text-kbsSlate font-medium hover:text-kbsPrimary transition">
+                        Fasilitas
+                    </a>
+                    <a href="#reservasi" data-target="reservasi" class="nav-link py-2 border-b-2 border-transparent text-kbsSlate font-medium hover:text-kbsPrimary transition">
+                        Reservasi
+                    </a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <a href="#tiket" class="bg-kbsAccent hover:bg-kbsAccentHover text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-[10px] shadow-sm transition">
+                        Pesan Tiket
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-[10px] border border-gray-200 text-kbsPrimary hover:bg-kbsSurface transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" data-target="beranda" class="mobile-nav-link block px-3 py-2.5 rounded-lg bg-kbsSurface text-kbsPrimary font-semibold text-sm">Beranda</a>
+            <a href="#satwa" data-target="satwa" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-kbsSlate hover:bg-kbsSurface text-sm font-medium">Koleksi Satwa</a>
+            <a href="#tiket" data-target="tiket" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-kbsSlate hover:bg-kbsSurface text-sm font-medium">Tiket & Jam Buka</a>
+            <a href="#fasilitas" data-target="fasilitas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-kbsSlate hover:bg-kbsSurface text-sm font-medium">Fasilitas</a>
+            <a href="#reservasi" data-target="reservasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-kbsSlate hover:bg-kbsSurface text-sm font-medium">Reservasi</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION + QUICK VISITOR INFO BAR -->
+    <section id="beranda" class="relative bg-kbsPrimary text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=1600&q=80" alt="Satwa di Kebun Binatang Surabaya" class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-r from-kbsPrimary via-kbsPrimary/90 to-kbsPrimary/50"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-amber-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+                    🌿 Lebih dari 2.000 Satwa & 217 Spesies
+                </span>
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight tracking-tight mb-5">
+                    Jelajahi Kekayaan Satwa & Konservasi di Jantung Surabaya
+                </h1>
+                <p class="text-gray-200 text-base sm:text-lg leading-relaxed mb-8">
+                    Destinasi wisata edukasi keluarga tertua di Asia Tenggara. Kenali ragam satwa langka Indonesia dan dukung upaya pelestarian alam bersama Kebun Binatang Surabaya.
+                </p>
+                <div class="flex flex-wrap gap-3.5">
+                    <a href="#tiket" class="bg-kbsAccent hover:bg-kbsAccentHover text-white font-heading font-semibold px-6 py-3.5 rounded-[10px] shadow-md transition">
+                        Rencanakan Kunjungan
+                    </a>
+                    <a href="#satwa" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-heading font-semibold px-6 py-3.5 rounded-[10px] transition">
+                        Jelajahi Koleksi Satwa
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Visitor Info Bar -->
+            <div class="mt-12 bg-white text-kbsInk rounded-2xl p-5 sm:p-6 shadow-xl grid grid-cols-1 sm:grid-cols-3 gap-6 border border-gray-100">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-green-100 text-kbsPrimary flex items-center justify-center shrink-0 text-lg">🕒</div>
+                    <div>
+                        <p class="text-xs font-semibold text-kbsSlate uppercase tracking-wider">Jam Operasional</p>
+                        <p class="font-heading font-bold text-base mt-0.5">08.00 – 16.00 WIB</p>
+                        <p class="text-xs text-green-700 font-medium mt-0.5">Buka Setiap Hari</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5 sm:border-l sm:border-gray-200 sm:pl-6">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-kbsAccent flex items-center justify-center shrink-0 text-lg">🎟️</div>
+                    <div>
+                        <p class="text-xs font-semibold text-kbsSlate uppercase tracking-wider">Tiket Masuk Reguler</p>
+                        <p class="font-heading font-bold text-base mt-0.5">Rp 15.000 / Orang</p>
+                        <p class="text-xs text-kbsSlate mt-0.5">Gratis untuk anak tinggi &lt; 85 cm</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5 sm:border-l sm:border-gray-200 sm:pl-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 text-lg">📍</div>
+                    <div>
+                        <p class="text-xs font-semibold text-kbsSlate uppercase tracking-wider">Lokasi Taman</p>
+                        <p class="font-heading font-bold text-base mt-0.5">Jl. Setail No. 1, Wonokromo</p>
+                        <a href="https://maps.google.com/?q=Kebun+Binatang+Surabaya" target="_blank" class="text-xs text-kbsAccent font-semibold hover:underline mt-0.5 inline-block">Buka di Google Maps →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KOLEKSI SATWA UNGGULAN -->
+    <section id="satwa" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-kbsAccent font-heading font-bold text-sm uppercase tracking-wider">Konservasi Satwa</span>
+                    <h2 class="font-heading font-bold text-2xl sm:text-4xl text-kbsPrimary mt-1">Koleksi Satwa Unggulan</h2>
+                    <p class="text-kbsSlate mt-2 max-w-xl text-sm sm:text-base">Kenali satwa endemik dan dilindungi yang dirawat di Kebun Binatang Surabaya.</p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="filterButtons">
+                    <button onclick="filterSatwa('all', this)" class="filter-btn active bg-kbsPrimary text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">Semua</button>
+                    <button onclick="filterSatwa('Mamalia', this)" class="filter-btn bg-kbsSurface text-kbsSlate hover:bg-gray-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">Mamalia</button>
+                    <button onclick="filterSatwa('Reptil', this)" class="filter-btn bg-kbsSurface text-kbsSlate hover:bg-gray-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">Reptil</button>
+                    <button onclick="filterSatwa('Aves', this)" class="filter-btn bg-kbsSurface text-kbsSlate hover:bg-gray-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">Aves</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Satwa -->
+            <div id="satwaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 4. TIKET & PAKET EDUKASI -->
+    <section id="tiket" class="py-16 md:py-24 bg-kbsSurface border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-kbsAccent font-heading font-bold text-sm uppercase tracking-wider">Informasi Kunjungan</span>
+                <h2 class="font-heading font-bold text-2xl sm:text-4xl text-kbsPrimary mt-1">Pilihan Tiket & Paket Edukasi</h2>
+                <p class="text-kbsSlate mt-2 text-sm sm:text-base">Pilih jenis kunjungan yang sesuai untuk keluarga maupun rombongan sekolah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Card Tiket Reguler -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-green-100 text-kbsPrimary text-xs font-bold px-3 py-1 rounded-full">Pengunjung Umum</span>
+                        <h3 class="font-heading font-bold text-2xl text-kbsInk mt-4">Tiket Masuk Reguler</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="font-heading font-extrabold text-3xl text-kbsPrimary">Rp 15.000</span>
+                            <span class="text-sm text-kbsSlate">/ orang</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-kbsSlate">
+                            <li class="flex items-center gap-2.5"><span class="text-green-600 font-bold">✓</span> Akses seluruh zona satwa darat & akuarium</li>
+                            <li class="flex items-center gap-2.5"><span class="text-green-600 font-bold">✓</span> Jadwal edukasi pemberian makan satwa (Keeper Talk)</li>
+                            <li class="flex items-center gap-2.5"><span class="text-green-600 font-bold">✓</span> Area taman bermain anak & ruang terbuka hijau</li>
+                        </ul>
+                    </div>
+                    <a href="#reservasi" class="mt-8 block text-center border-2 border-kbsPrimary text-kbsPrimary hover:bg-kbsPrimary hover:text-white font-heading font-semibold py-3 rounded-[10px] transition">
+                        Info Pembelian Tiket
+                    </a>
+                </div>
+
+                <!-- Card Paket Edukasi Rombongan -->
+                <div class="bg-kbsPrimary text-white rounded-2xl p-7 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <span class="inline-block bg-kbsAccent text-white text-xs font-bold px-3 py-1 rounded-full">Sekolah & Instansi</span>
+                        <h3 class="font-heading font-bold text-2xl mt-4">Paket Edukasi Rombongan</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="font-heading font-extrabold text-3xl text-amber-300">Rp 25.000</span>
+                            <span class="text-sm text-gray-300">/ peserta (min. 30 orang)</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-gray-200">
+                            <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span> Tiket masuk + pemandu edukasi satwa khusus</li>
+                            <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span> Akses wahana Kids Zoo & sesi foto bersama satwa jinak</li>
+                            <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span> Lembar kerja edukasi konservasi untuk siswa</li>
+                        </ul>
+                    </div>
+                    <a href="#reservasi" class="mt-8 block text-center bg-kbsAccent hover:bg-kbsAccentHover text-white font-heading font-semibold py-3 rounded-[10px] shadow transition">
+                        Ajukan Reservasi Rombongan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FASILITAS TAMAN -->
+    <section id="fasilitas" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-kbsAccent font-heading font-bold text-sm uppercase tracking-wider">Kenyamanan Pengunjung</span>
+                <h2 class="font-heading font-bold text-2xl sm:text-4xl text-kbsPrimary mt-1">Fasilitas & Wahana Keluarga</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-kbsSurface p-6 rounded-2xl border border-gray-200">
+                    <div class="text-3xl mb-3">🐇</div>
+                    <h3 class="font-heading font-bold text-lg text-kbsInk">Kids Zoo</h3>
+                    <p class="text-sm text-kbsSlate mt-1.5 leading-relaxed">Area interaksi aman bagi anak-anak untuk mengenal dan memberi makan satwa jinak.</p>
+                </div>
+                <div class="bg-kbsSurface p-6 rounded-2xl border border-gray-200">
+                    <div class="text-3xl mb-3">🚣</div>
+                    <h3 class="font-heading font-bold text-lg text-kbsInk">Wisata Perahu</h3>
+                    <p class="text-sm text-kbsSlate mt-1.5 leading-relaxed">Menikmati pemandangan pulau bekantan dan burung air dari danau buatan KBS.</p>
+                </div>
+                <div class="bg-kbsSurface p-6 rounded-2xl border border-gray-200">
+                    <div class="text-3xl mb-3">🕌</div>
+                    <h3 class="font-heading font-bold text-lg text-kbsInk">Mushola & Laktasi</h3>
+                    <p class="text-sm text-kbsSlate mt-1.5 leading-relaxed">Tersedia ruang ibadah bersih, ruang menyusui ibu & bayi, serta toilet ramah difabel.</p>
+                </div>
+                <div class="bg-kbsSurface p-6 rounded-2xl border border-gray-200">
+                    <div class="text-3xl mb-3">🍽️</div>
+                    <h3 class="font-heading font-bold text-lg text-kbsInk">Sentra Kuliner</h3>
+                    <p class="text-sm text-kbsSlate mt-1.5 leading-relaxed">Area istirahat teduh dengan beragam pilihan makanan dan minuman higienis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORM RESERVASI & KONTAK -->
+    <section id="reservasi" class="py-16 md:py-24 bg-kbsSurface border-t border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-200">
+                <div class="mb-8">
+                    <span class="text-kbsAccent font-heading font-bold text-sm uppercase tracking-wider">Layanan Informasi</span>
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-kbsPrimary mt-1">Reservasi Rombongan & Pertanyaan</h2>
+                    <p class="text-sm text-kbsSlate mt-1.5">Isi formulir di bawah ini untuk menjadwalkan kunjungan edukasi atau menanyakan informasi layanan.</p>
+                </div>
+
+                <form id="formReservasi" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="nama" class="block text-sm font-medium text-kbsInk mb-1.5">Nama Lengkap / Instansi *</label>
+                            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso / SDN 1 Surabaya"
+                                class="w-full h-11 px-3.5 rounded-[10px] border border-gray-300 text-sm focus:outline-none focus:border-kbsPrimary focus:ring-2 focus:ring-kbsPrimary/20">
+                        </div>
+                        <div>
+                            <label for="kontak" class="block text-sm font-medium text-kbsInk mb-1.5">Nomor WhatsApp / Email *</label>
+                            <input type="text" id="kontak" required placeholder="Contoh: 081234567890"
+                                class="w-full h-11 px-3.5 rounded-[10px] border border-gray-300 text-sm focus:outline-none focus:border-kbsPrimary focus:ring-2 focus:ring-kbsPrimary/20">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="jenis" class="block text-sm font-medium text-kbsInk mb-1.5">Kategori Kunjungan</label>
+                            <select id="jenis" class="w-full h-11 px-3.5 rounded-[10px] border border-gray-300 text-sm bg-white focus:outline-none focus:border-kbsPrimary focus:ring-2 focus:ring-kbsPrimary/20">
+                                <option value="Paket Edukasi Sekolah">Paket Edukasi Rombongan Sekolah</option>
+                                <option value="Kunjungan Keluarga / Umum">Kunjungan Keluarga / Umum</option>
+                                <option value="Penelitian / Konservasi">Izin Penelitian / Magang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tanggal" class="block text-sm font-medium text-kbsInk mb-1.5">Rencana Tanggal Kunjungan *</label>
+                            <input type="date" id="tanggal" required
+                                class="w-full h-11 px-3.5 rounded-[10px] border border-gray-300 text-sm focus:outline-none focus:border-kbsPrimary focus:ring-2 focus:ring-kbsPrimary/20">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pesan" class="block text-sm font-medium text-kbsInk mb-1.5">Catatan Tambahan / Jumlah Peserta</label>
+                        <textarea id="pesan" rows="3" placeholder="Tuliskan perkiraan jumlah peserta atau pertanyaan Anda..."
+                            class="w-full p-3.5 rounded-[10px] border border-gray-300 text-sm focus:outline-none focus:border-kbsPrimary focus:ring-2 focus:ring-kbsPrimary/20"></textarea>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="setuju" required class="w-4 h-4 rounded text-kbsPrimary focus:ring-kbsPrimary">
+                        <label for="setuju" class="text-xs text-kbsSlate">Saya bersedia dihubungi oleh tim layanan pengunjung Kebun Binatang Surabaya.</label>
+                    </div>
+
+                    <button type="submit" class="w-full sm:w-auto bg-kbsAccent hover:bg-kbsAccentHover text-white font-heading font-semibold text-sm px-7 py-3.5 rounded-[10px] shadow-sm transition cursor-pointer">
+                        Kirim Permintaan Reservasi
+                    </button>
+
+                    <div id="formFeedback" class="hidden p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-sm font-medium">
+                        ✅ Terima kasih! Permintaan reservasi Anda telah dicatat. Tim KBS akan segera menghubungi Anda.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-kbsPrimary text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="md:col-span-2">
+                <span class="font-heading font-bold text-white text-lg">Kebun Binatang Surabaya (KBS)</span>
+                <p class="mt-3 text-gray-300 max-w-md leading-relaxed">
+                    Perusahaan Daerah Taman Satwa Kebun Binatang Surabaya. Lembaga konservasi eks-situ, sarana edukasi lingkungan, dan rekreasi keluarga kebanggaan Kota Surabaya.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white mb-3">Tautan Cepat</h4>
+                <ul class="space-y-2">
+                    <li><a href="#satwa" class="hover:text-white transition">Koleksi Satwa</a></li>
+                    <li><a href="#tiket" class="hover:text-white transition">Harga Tiket & Jam Buka</a></li>
+                    <li><a href="#fasilitas" class="hover:text-white transition">Fasilitas Pengunjung</a></li>
+                    <li><a href="#reservasi" class="hover:text-white transition">Reservasi Rombongan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white mb-3">Kontak Resmi</h4>
+                <p>Jl. Setail No. 1, Darmo, Kec. Wonokromo, Kota Surabaya, Jawa Timur 60241</p>
+                <p class="mt-2">Telp: (031) 5678703</p>
+                <p>Email: info@surabayazoo.co.id</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/15 text-xs text-gray-400 flex flex-col sm:flex-row justify-between gap-2">
+            <span>© 2026 Kebun Binatang Surabaya — Tugas Redesign Perancangan Interaksi.</span>
+            <span>Referensi Konten Asli: surabayazoo.co.id</span>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL SATWA -->
+    <div id="satwaModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl modal-animate">
+            <img id="modalImg" src="" alt="" class="w-full h-52 object-cover">
+            <div class="p-6">
+                <span id="modalStatus" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"></span>
+                <h3 id="modalNama" class="font-heading font-bold text-2xl text-kbsPrimary mt-2"></h3>
+                <p id="modalLatin" class="text-sm italic text-kbsSlate"></p>
+                <p id="modalDesc" class="text-sm text-kbsInk mt-3 leading-relaxed"></p>
+                <button onclick="tutupModalSatwa()" class="mt-6 w-full bg-kbsPrimary hover:bg-kbsSecondary text-white font-heading font-semibold py-2.5 rounded-[10px] text-sm">
+                    Tutup Informasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File JavaScript Eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>

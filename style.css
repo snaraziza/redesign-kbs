@@ -1,0 +1,62 @@
+/* =========================================================
+   STYLE.CSS — KEBUN BINATANG SURABAYA (REDESIGN UI GUIDE)
+   ========================================================= */
+
+:root {
+    --kbs-primary: #1B4332;
+    --kbs-secondary: #2D6A4F;
+    --kbs-accent: #E85D04;
+    --kbs-accent-hover: #D05303;
+    --kbs-surface: #F8F7F4;
+    --kbs-ink: #1F2937;
+    --kbs-slate: #4B5563;
+}
+
+/* Smooth scrolling & offset untuk sticky navbar */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--kbs-surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--kbs-secondary);
+}
+
+/* Animasi halus untuk Modal Detail Satwa */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-animate {
+    animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+/* Efek transisi halus pada kartu satwa */
+.satwa-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.satwa-card:hover {
+    transform: translateY(-4px);
+}
